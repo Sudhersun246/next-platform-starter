@@ -1,9 +1,14 @@
 import Link from 'next/link';
 import { Card } from 'components/card';
+import { CinematicHero } from 'components/cinematic-hero';
 import { ContextAlert } from 'components/context-alert';
 import { Markdown } from 'components/markdown';
 import { RandomQuote } from 'components/random-quote';
 import { getNetlifyContext } from 'utils';
+
+export const metadata = {
+    title: 'Soft Suave — Cinematic Hero'
+};
 
 const contextExplainer = `
 The card below is rendered on the server based on the value of \`process.env.CONTEXT\` 
@@ -19,6 +24,7 @@ const ctx = getNetlifyContext();
 export default function Page() {
     return (
         <div className="flex flex-col gap-12 sm:gap-16">
+            <CinematicHero />
             <section>
                 <ContextAlert className="mb-6" />
                 <h1 className="mb-4">Netlify Platform Starter – Next.js</h1>
